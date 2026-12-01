@@ -36,6 +36,16 @@ como "app" no iPhone via Add to Home Screen.
   de restaurar ou excluir de vez.
 - **Sair** (em Configurações) desconecta a conta Google desse dispositivo.
 
+## Treinos e fotos
+
+- A barra inferior alterna entre **Hábitos**, **Treinos** e **Fotos**.
+- Em **Treinos**, escolha a ficha do dia: os valores em cinza são os da última
+  vez. Marque ✓ pra repetir ou digite o novo, e toque em **Finalizar treino**.
+- O treino em andamento fica salvo no aparelho até ser finalizado.
+- **⋯** em cada exercício: evolução (carga, volume, 1RM estimado), edição,
+  ordem e remoção.
+- Banco: rode `supabase_migration_treinos.sql` uma vez.
+
 ## Instalar no iPhone
 
 1. Abra a URL do app no **Safari** (tem que ser Safari, não Chrome).

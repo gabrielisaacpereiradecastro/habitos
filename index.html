@@ -310,10 +310,72 @@
   .player-controls .icon-btn { flex-shrink: 0; }
   .player-controls input[type="range"] { flex: 1; }
   .speed-label { font-size: 12px; color: var(--text-secondary); min-width: 46px; text-align: right; }
+  /* ---------- barra de abas ---------- */
+  #app { padding-bottom: 170px; }
+  .fab { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  #tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex;
+    background: var(--surface-1); border-top: 1px solid var(--border);
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  #tabbar[hidden] { display: none; }
+  #tabbar a { flex: 1; text-align: center; text-decoration: none; color: var(--text-muted); font-size: 11px; }
+  #tabbar a span { display: block; font-size: 20px; }
+  #tabbar a.active { color: var(--series-1); font-weight: 700; }
+  .sheet { max-height: 90vh; overflow-y: auto; }
+  .field textarea, .ex-card textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text-primary); font: inherit; font-size: 16px; resize: vertical;
+  }
+
+  /* ---------- treinos ---------- */
+  .workout-row { display: flex; align-items: center; gap: 12px; padding: 16px 14px; margin-bottom: 10px; cursor: pointer; }
+  .workout-row .info { flex: 1; min-width: 0; }
+  .workout-row .name { font-weight: 600; font-size: 16px; }
+  .workout-row .meta { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+  .badge { display: inline-block; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); }
+  .badge.halter { background: var(--series-1-soft); color: var(--text-primary); font-weight: 700; border-color: var(--series-1); }
+  .ex-card { padding: 14px 12px; margin-bottom: 12px; }
+  .ex-head { display: flex; gap: 10px; align-items: flex-start; }
+  .ex-head .info { flex: 1; min-width: 0; }
+  .ex-head .name { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
+  .ex-head .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ex-letter { width: 26px; height: 26px; border-radius: 7px; background: var(--text-primary); color: var(--page); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ex-video { width: 76px; height: 60px; border-radius: 10px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; text-decoration: none; }
+  .ex-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ex-video b { position: relative; color: #fff; background: rgba(0,0,0,0.55); border-radius: 999px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .ex-menu { background: none; border: none; color: var(--text-secondary); font-size: 20px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+  .coach-note { font-size: 13px; color: var(--text-secondary); margin: 10px 0 8px; }
+  .ex-card textarea { margin: 6px 0 10px; font-size: 16px; min-height: 42px; }
+  .set-row { display: grid; grid-template-columns: 34px 1fr 1fr 34px; gap: 8px; align-items: center; margin-bottom: 4px; }
+  .set-row .n { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+  .set-row input { width: 100%; min-width: 0; padding: 10px 4px; text-align: center; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); font-size: 16px; font-weight: 600; }
+  .set-row input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .set-row.done input { border-color: var(--series-1); }
+  .set-row .check-toggle.done { background: var(--series-1); border-color: var(--series-1); }
+  .set-flag { font-size: 11.5px; font-weight: 700; color: var(--good); margin: 0 0 6px 42px; min-height: 0; }
+  .col-labels { font-size: 11px; color: var(--text-muted); text-align: center; }
+  .set-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .set-actions .btn { padding: 9px; font-size: 13.5px; }
+  .workout-top { position: sticky; top: 0; z-index: 10; background: var(--page); display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 0 10px; }
+  .workout-top .title { flex: 1; font-weight: 700; font-size: 16px; min-width: 0; }
+  .elapsed { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text-secondary); }
+  #rest-bar { position: fixed; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); max-width: 500px; margin: 0 auto; z-index: 45; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--series-1); border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+  #rest-bar .time { flex: 1; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #rest-bar button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+  .hist-row { display: flex; gap: 10px; padding: 10px 6px; border-bottom: 1px solid var(--border); font-size: 13.5px; align-items: center; }
+  .hist-row:last-child { border-bottom: none; }
+  .hist-row .d { min-width: 82px; font-weight: 600; }
+  .hist-row .t { flex: 1; color: var(--text-secondary); }
 </style>
 </head>
 <body>
 <div id="app"></div>
+<nav id="tabbar" hidden>
+  <a href="#/" data-tab="habits"><span>✅</span>Hábitos</a>
+  <a href="#/workouts" data-tab="workouts"><span>🏋️</span>Treinos</a>
+  <a href="#/photos" data-tab="photos"><span>📷</span>Fotos</a>
+</nav>
 
 <script>
 (function () {
@@ -387,9 +449,13 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
+    let renderedUid;
     client().auth.onAuthStateChange((_event, session) => {
       currentUser = session ? session.user : null;
-      render();
+      const uid = currentUser ? currentUser.id : null;
+      if (uid === renderedUid) return;
+      renderedUid = uid;
+      setTimeout(render, 0);
     });
   });
 
@@ -397,14 +463,31 @@
     const h = location.hash.replace(/^#\/?/, "");
     if (h.startsWith("habit/")) return { name: "detail", id: h.slice(6) };
     if (h === "settings") return { name: "settings" };
+    if (h === "workouts") return { name: "workouts" };
+    if (h.startsWith("workout/")) return { name: "workout", id: h.slice(8) };
+    if (h.startsWith("exercise/")) return { name: "exercise", id: h.slice(9) };
     if (h === "photos") return { name: "photos" };
     if (h.startsWith("photos/player")) return { name: "photo-player" };
     return { name: "home" };
   }
 
+  function paintTabbar(name) {
+    const bar = document.getElementById("tabbar");
+    bar.hidden = !currentUser;
+    const tab = ["workouts", "workout", "exercise"].includes(name) ? "workouts"
+      : name.startsWith("photo") ? "photos" : "habits";
+    bar.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
+  }
+
   function render() {
-    if (!currentUser) { renderLogin(); return; }
+    if (!currentUser) { paintTabbar(""); hideRestBar(); renderLogin(); return; }
     const r = route();
+    paintTabbar(r.name);
+    if (r.name !== "workout") hideRestBar();
+    window.scrollTo(0, 0);
+    if (r.name === "workouts") return renderWorkouts();
+    if (r.name === "workout") return renderWorkout(r.id);
+    if (r.name === "exercise") return renderExercise(r.id);
     if (r.name === "settings") return renderSettings();
     if (r.name === "detail") return renderDetail(r.id);
     if (r.name === "photos") return renderPhotos();
@@ -648,7 +731,6 @@
         </div>
         <div style="display:flex; gap:8px;">
           <button class="icon-btn" id="reorder-btn" title="Reordenar hábitos">${reorderMode ? "✓" : "↕️"}</button>
-          <button class="icon-btn" onclick="location.hash='#/photos'" title="Fotos de progresso">📷</button>
           <button class="icon-btn" onclick="location.hash='#/settings'">⚙️</button>
         </div>
       </header>
@@ -1170,7 +1252,6 @@
 
   async function renderPhotos() {
     $app.innerHTML = `
-      <button class="back-btn" onclick="location.hash='#/'">‹ Voltar</button>
       <header class="topbar">
         <div class="title">Fotos</div>
         <button class="icon-btn" onclick="location.hash='#/photos/player'" title="Ver evolução">▶️</button>
@@ -1664,6 +1745,585 @@
       if (playerTimer) { stopPlayer(); playBtn.textContent = "▶️"; }
       else { start(); playBtn.textContent = "⏸️"; }
     };
+  }
+  /* ============================= TREINOS: dados ============================= */
+  const LOAD_TYPES = {
+    halter: { badge: "por halter", unit: "kg / halter", option: "Halteres (anotar o peso de cada um)" },
+    total:  { badge: "peso total", unit: "kg", option: "Máquina / barra (peso total)" },
+    corpo:  { badge: "peso corporal", unit: "kg extra", option: "Peso corporal (carga extra opcional)" },
+  };
+
+  async function must(query) {
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
+  }
+  const fetchWorkouts = () => must(client().from("workouts").select("*").eq("archived", false)
+    .order("sort_order").order("created_at"));
+  const fetchExercises = (workoutId) => must(client().from("workout_exercises").select("*")
+    .eq("workout_id", workoutId).eq("archived", false).order("sort_order").order("created_at"));
+  const updateExercise = (id, fields) => must(client().from("workout_exercises").update(fields).eq("id", id));
+
+  // o Supabase devolve no máximo 1000 linhas por consulta, então pagina
+  async function fetchSets(exerciseIds) {
+    if (!exerciseIds.length) return [];
+    let all = [];
+    for (let from = 0; ; from += 1000) {
+      const page = await must(client().from("workout_sets")
+        .select("*, workout_sessions(session_date, created_at)")
+        .in("exercise_id", exerciseIds).order("id").range(from, from + 999));
+      all = all.concat(page);
+      if (page.length < 1000) return all;
+    }
+  }
+
+  // agrupa as séries de um exercício por sessão, da mais antiga pra mais recente
+  function sessionsOf(sets, exerciseId) {
+    const map = new Map();
+    sets.filter(s => s.exercise_id === exerciseId).forEach(s => {
+      if (!map.has(s.session_id)) map.set(s.session_id, {
+        id: s.session_id, date: s.workout_sessions.session_date, createdAt: s.workout_sessions.created_at, sets: [],
+      });
+      map.get(s.session_id).sets.push(s);
+    });
+    const list = [...map.values()].sort((a, b) => (a.date + a.createdAt).localeCompare(b.date + b.createdAt));
+    list.forEach(x => x.sets.sort((a, b) => a.set_number - b.set_number));
+    return list;
+  }
+
+  const num = (v) => v == null ? null : Number(v);
+  const fmtNum = (v) => v == null ? "" : String(Math.round(Number(v) * 100) / 100).replace(".", ",");
+  function parseNum(str) {
+    const t = String(str ?? "").trim().replace(",", ".");
+    if (!t) return null;
+    const n = Number(t);
+    return Number.isFinite(n) && n >= 0 ? n : NaN;
+  }
+  const fmtDate = (s) => { const d = strToDate(s); return `${fmtLong(d)} ${d.getFullYear()}`; };
+  function fmtClock(sec) {
+    const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = String(sec % 60).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+  }
+  function safeUrl(u) {
+    try { const url = new URL(u); return ["http:", "https:"].includes(url.protocol) ? url.href : null; }
+    catch (e) { return null; }
+  }
+
+  /* ---------- rascunho (treino em andamento fica salvo no aparelho) ---------- */
+  const draftKey = (workoutId) => `treino_draft:${currentUser.id}:${workoutId}`;
+  function loadDraft(workoutId) {
+    try { return JSON.parse(localStorage.getItem(draftKey(workoutId))); } catch (e) { return null; }
+  }
+  function storeDraft(workoutId, draft) {
+    try { localStorage.setItem(draftKey(workoutId), JSON.stringify(draft)); } catch (e) {}
+  }
+  function clearDraft(workoutId) { localStorage.removeItem(draftKey(workoutId)); }
+  const newDraft = () => ({ sessionId: crypto.randomUUID(), date: todayStr(), startedAt: null, durationSec: null, editing: false, sets: {} });
+  const emptyRow = () => ({ w: "", r: "", dw: "", dr: "", done: false });
+
+  /* ---------- cronômetro de descanso ---------- */
+  let restEnd = 0, restTimer = null;
+  function hideRestBar() {
+    clearInterval(restTimer); restTimer = null;
+    document.getElementById("rest-bar")?.remove();
+  }
+  function startRest(seconds) {
+    hideRestBar();
+    restEnd = Date.now() + seconds * 1000;
+    const bar = document.createElement("div");
+    bar.id = "rest-bar";
+    bar.innerHTML = `<div class="time"></div>
+      <button data-rest="60">1:00</button><button data-rest="90">1:30</button><button data-rest="120">2:00</button>
+      <button data-rest="0">✕</button>`;
+    document.body.appendChild(bar);
+    bar.querySelectorAll("[data-rest]").forEach(b => {
+      b.onclick = () => Number(b.dataset.rest) ? startRest(Number(b.dataset.rest)) : hideRestBar();
+    });
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((restEnd - Date.now()) / 1000));
+      bar.querySelector(".time").textContent = left ? `⏱ ${fmtClock(left)}` : "Bora! 💪";
+    };
+    tick();
+    restTimer = setInterval(tick, 500);
+  }
+
+  /* ============================= TREINOS: lista ============================= */
+  async function renderWorkouts() {
+    $app.innerHTML = `
+      <header class="topbar"><div><div class="title">Treinos</div><div class="subtitle">Qual vai ser hoje?</div></div></header>
+      <div id="workouts-list">Carregando…</div>
+      <div id="sessions-box"></div>
+      <button class="fab" id="add-workout">+</button>
+    `;
+    const list = document.getElementById("workouts-list");
+    document.getElementById("add-workout").onclick = async () => {
+      const name = (prompt("Nome do novo treino (ex: Treino B – Pernas)") || "").trim();
+      if (!name) return;
+      try {
+        const w = await must(client().from("workouts")
+          .insert({ user_id: currentUser.id, name, sort_order: Date.now() % 1000000000 }).select().single());
+        location.hash = `#/workout/${w.id}`;
+      } catch (e) { alert("Não deu pra criar: " + e.message); }
+    };
+
+    let workouts, sessions;
+    try {
+      [workouts, sessions] = await Promise.all([
+        fetchWorkouts(),
+        must(client().from("workout_sessions").select("*, workouts(name)")
+          .order("session_date", { ascending: false }).order("created_at", { ascending: false }).limit(20)),
+      ]);
+    } catch (e) { list.innerHTML = errorBox(e); return; }
+    if (!list.isConnected) return;
+
+    list.innerHTML = workouts.length ? workouts.map(w => {
+      const last = sessions.find(s => s.workout_id === w.id);
+      return `<div class="card workout-row" data-id="${w.id}">
+        <div class="info">
+          <div class="name">${escapeHtml(w.name)}</div>
+          <div class="meta">${last ? "Último: " + escapeHtml(fmtDate(last.session_date)) : "Sem registros recentes"}</div>
+        </div>
+        ${loadDraft(w.id) ? `<span class="badge halter">em andamento</span>` : ""}
+        <span style="color:var(--text-muted)">›</span>
+      </div>`;
+    }).join("") : `<div class="empty-state"><div class="big">🏋️</div>Nenhum treino ainda.<br/>Toque no + pra criar o primeiro.</div>`;
+    list.querySelectorAll(".workout-row").forEach(el => {
+      el.onclick = () => { location.hash = `#/workout/${el.dataset.id}`; };
+    });
+
+    const visible = sessions.filter(s => workouts.some(w => w.id === s.workout_id));
+    if (!visible.length) return;
+    const box = document.getElementById("sessions-box");
+    box.innerHTML = `<div class="section-title">Histórico</div><div class="card" style="padding:6px 8px;">
+      ${visible.map(s => `<div class="hist-row">
+        <div class="d">${escapeHtml(fmtShort(strToDate(s.session_date)))}/${s.session_date.slice(2, 4)}</div>
+        <div class="t">${escapeHtml(s.workouts?.name || "")}${s.duration_sec ? " · " + fmtClock(s.duration_sec) : ""}</div>
+        <button class="ex-menu" data-edit="${s.id}" title="Editar">✏️</button>
+        <button class="ex-menu" data-del="${s.id}" title="Excluir">🗑️</button>
+      </div>`).join("")}</div>`;
+    box.querySelectorAll("[data-edit]").forEach(el => {
+      el.onclick = () => editSession(visible.find(s => s.id === el.dataset.edit));
+    });
+    box.querySelectorAll("[data-del]").forEach(el => {
+      el.onclick = async () => {
+        const s = visible.find(x => x.id === el.dataset.del);
+        if (!confirm(`Excluir o treino de ${fmtDate(s.session_date)}? Não dá pra desfazer.`)) return;
+        try {
+          await must(client().from("workout_sessions").delete().eq("id", s.id));
+          if (loadDraft(s.workout_id)?.sessionId === s.id) clearDraft(s.workout_id);
+          renderWorkouts();
+        } catch (e) { alert("Não deu pra excluir: " + e.message); }
+      };
+    });
+  }
+
+  async function editSession(session) {
+    const current = loadDraft(session.workout_id);
+    if (current && current.sessionId !== session.id &&
+        !confirm("Há um treino em andamento que ainda não foi salvo. Descartar pra editar este?")) return;
+    if (current?.sessionId !== session.id) {
+      try {
+        const sets = await must(client().from("workout_sets").select("*").eq("session_id", session.id).order("set_number"));
+        const draft = { sessionId: session.id, date: session.session_date, startedAt: null, durationSec: session.duration_sec, editing: true, sets: {} };
+        sets.forEach(s => {
+          const rows = (draft.sets[s.exercise_id] ||= []);
+          while (rows.length < s.set_number - 1) rows.push(emptyRow());
+          rows[s.set_number - 1] = { w: fmtNum(s.weight_kg), r: fmtNum(s.reps), dw: fmtNum(s.drop_weight_kg), dr: fmtNum(s.drop_reps), done: true };
+        });
+        storeDraft(session.workout_id, draft);
+      } catch (e) { alert("Não deu pra abrir: " + e.message); return; }
+    }
+    location.hash = `#/workout/${session.workout_id}`;
+  }
+
+  /* ============================= TREINOS: execução ============================= */
+  let elapsedTimer = null;
+
+  async function renderWorkout(workoutId) {
+    clearInterval(elapsedTimer);
+    const scrollY = document.querySelector(`[data-workout="${CSS.escape(workoutId)}"]`) ? window.scrollY : 0;
+    if (!scrollY) $app.innerHTML = `<div style="padding-top:16px;">Carregando…</div>`;
+
+    let workout, exercises, sets;
+    try {
+      workout = await must(client().from("workouts").select("*").eq("id", workoutId).single());
+      exercises = await fetchExercises(workoutId);
+      sets = await fetchSets(exercises.map(e => e.id));
+    } catch (e) {
+      $app.innerHTML = `<button class="back-btn" onclick="location.hash='#/workouts'">‹ Voltar</button>` + errorBox(e);
+      return;
+    }
+    if (route().id !== workoutId) return;
+
+    const draft = loadDraft(workoutId) || newDraft();
+    const history = {};
+    exercises.forEach(ex => {
+      const all = sessionsOf(sets, ex.id).filter(s => s.id !== draft.sessionId);
+      history[ex.id] = { all, last: all.filter(s => s.date <= draft.date).pop() || null };
+      draft.sets[ex.id] ||= Array.from({ length: draft.editing ? 1 : ex.sets }, emptyRow);
+    });
+
+    // valores da última vez pra mesma série (ou a última série registrada)
+    function previous(exId, i) {
+      const last = history[exId].last;
+      if (!last) return {};
+      const s = last.sets.find(x => x.set_number === i + 1) || last.sets[last.sets.length - 1];
+      return { w: num(s.weight_kg), r: num(s.reps), dw: num(s.drop_weight_kg), dr: num(s.drop_reps) };
+    }
+    function flagFor(ex, i) {
+      const row = draft.sets[ex.id][i];
+      if (!row.done && !row.w && !row.r) return "";
+      const prev = previous(ex.id, i);
+      const w = parseNum(row.w) ?? prev.w, r = parseNum(row.r) ?? prev.r;
+      const weights = history[ex.id].all.flatMap(s => s.sets.map(x => num(x.weight_kg))).filter(x => x != null);
+      if (r > 0 && weights.length && w > Math.max(...weights)) return "🏆 Recorde de carga";
+      if (prev.r == null || r == null) return "";
+      const pw = prev.w ?? 0, cw = w ?? 0;
+      return (cw > pw && r >= prev.r) || (cw === pw && r > prev.r) ? "▲ Superou a última vez" : "";
+    }
+    function persist() {
+      if (!draft.startedAt && !draft.editing) { draft.startedAt = Date.now(); startElapsed(); }
+      storeDraft(workoutId, draft);
+    }
+    function startElapsed() {
+      clearInterval(elapsedTimer);
+      const el = document.getElementById("elapsed");
+      if (!el) return;
+      const tick = () => {
+        if (!el.isConnected) { clearInterval(elapsedTimer); return; }
+        el.textContent = draft.editing ? "editando" : draft.startedAt ? fmtClock(Math.floor((Date.now() - draft.startedAt) / 1000)) : "0:00";
+      };
+      tick();
+      if (draft.startedAt) elapsedTimer = setInterval(tick, 1000);
+    }
+
+    function setRowHtml(ex, i) {
+      const row = draft.sets[ex.id][i], prev = previous(ex.id, i);
+      const unit = LOAD_TYPES[ex.load_type].unit;
+      const showDrop = (ex.drop_set && i === draft.sets[ex.id].length - 1) || row.dw || row.dr;
+      const input = (field, ph, label, mode) => `<input type="text" inputmode="${mode}" data-f="${field}" aria-label="${label}"
+        value="${escapeHtml(row[field])}" placeholder="${ph != null ? fmtNum(ph) : label}" />`;
+      return `<div data-ex="${ex.id}" data-i="${i}">
+        <div class="set-row ${row.done ? "done" : ""}">
+          <div class="n">${String(i + 1).padStart(2, "0")}</div>
+          ${input("w", prev.w, unit, "decimal")}
+          ${input("r", prev.r, "reps", "numeric")}
+          <button class="check-toggle ${row.done ? "done" : ""}" data-check title="Série feita">✓</button>
+        </div>
+        ${showDrop ? `<div class="set-row">
+          <div class="n">drop</div>
+          ${input("dw", prev.dw, unit, "decimal")}
+          ${input("dr", prev.dr, "reps", "numeric")}
+          <span></span>
+        </div>` : ""}
+        <div class="set-flag">${flagFor(ex, i)}</div>
+      </div>`;
+    }
+
+    function cardHtml(ex, idx) {
+      const url = safeUrl(ex.video_url);
+      const yt = url && url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+      const last = history[ex.id].last;
+      return `<div class="card ex-card">
+        <div class="ex-head">
+          ${url ? `<a class="ex-video" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="Ver vídeo">
+            ${yt ? `<img src="https://img.youtube.com/vi/${yt[1]}/mqdefault.jpg" alt="" />` : ""}<b>▶</b></a>` : ""}
+          <div class="info">
+            <div class="name">${escapeHtml(ex.name)}</div>
+            <div class="badges">
+              <span class="badge ${ex.load_type === "halter" ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span>
+              <span class="badge">Séries: ${ex.sets}</span>
+              ${ex.reps ? `<span class="badge">Reps: ${escapeHtml(ex.reps)}</span>` : ""}
+            </div>
+          </div>
+          <button class="ex-menu" data-menu="${ex.id}" title="Opções">⋯</button>
+          <div class="ex-letter">${String.fromCharCode(65 + (idx % 26))}</div>
+        </div>
+        ${ex.coach_note ? `<div class="coach-note">${escapeHtml(ex.coach_note)}</div>` : `<div style="height:10px"></div>`}
+        <textarea data-notes="${ex.id}" rows="1" placeholder="Minhas anotações (banco, posição…)">${escapeHtml(ex.my_notes || "")}</textarea>
+        <div class="set-row col-labels"><span></span><span>${LOAD_TYPES[ex.load_type].unit}</span><span>reps</span><span></span></div>
+        ${draft.sets[ex.id].map((_, i) => setRowHtml(ex, i)).join("")}
+        <div class="help-text">${last ? "Em cinza: " + escapeHtml(fmtDate(last.date)) : "Primeiro registro deste exercício"}</div>
+        <div class="set-actions">
+          <button class="btn btn-secondary" data-add="${ex.id}">+ Série</button>
+          <button class="btn btn-secondary" data-remove="${ex.id}">− Série</button>
+        </div>
+      </div>`;
+    }
+
+    $app.innerHTML = `
+      <div data-workout="${workoutId}">
+        <div class="workout-top">
+          <button class="back-btn" onclick="location.hash='#/workouts'">‹</button>
+          <div class="title">${escapeHtml(workout.name)}</div>
+          <span class="elapsed" id="elapsed"></span>
+          <button class="icon-btn" id="rest-btn" title="Descanso">⏱</button>
+        </div>
+        <div class="field"><label>Data do treino</label><input type="date" id="w-date" value="${draft.date}" max="${todayStr()}" /></div>
+        <div id="cards">${exercises.map(cardHtml).join("")}</div>
+        <button class="btn btn-secondary" id="add-ex" style="width:100%;">+ Adicionar exercício</button>
+        ${exercises.length ? `<button class="btn btn-primary" id="finish" style="width:100%;margin-top:14px;">${draft.editing ? "Salvar alterações" : "Finalizar treino"}</button>` : ""}
+        <button class="btn btn-secondary" id="discard" style="width:100%;margin-top:10px;">${draft.editing ? "Cancelar edição" : "Descartar registro em andamento"}</button>
+        <div class="set-actions" style="margin-top:22px;">
+          <button class="btn btn-secondary" id="rename-w">Renomear treino</button>
+          <button class="btn btn-danger" id="delete-w">Excluir treino</button>
+        </div>
+      </div>`;
+    if (scrollY) window.scrollTo(0, scrollY);
+    startElapsed();
+
+    const exById = (id) => exercises.find(e => e.id === id);
+    const cards = document.getElementById("cards");
+    const redraw = () => { cards.innerHTML = exercises.map(cardHtml).join(""); };
+
+    cards.addEventListener("input", (e) => {
+      const f = e.target.dataset.f;
+      if (!f) return;
+      const holder = e.target.closest("[data-ex]");
+      const ex = exById(holder.dataset.ex), i = Number(holder.dataset.i);
+      draft.sets[ex.id][i][f] = e.target.value;
+      persist();
+      holder.querySelector(".set-flag").textContent = flagFor(ex, i);
+    });
+    cards.addEventListener("change", async (e) => {
+      const id = e.target.dataset.notes;
+      if (!id) return;
+      try { await updateExercise(id, { my_notes: e.target.value }); exById(id).my_notes = e.target.value; }
+      catch (err) { alert("Não deu pra salvar a anotação: " + err.message); }
+    });
+    cards.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.dataset.menu) return openExerciseMenu(exById(btn.dataset.menu), exercises, () => renderWorkout(workoutId));
+      if (btn.dataset.add) { draft.sets[btn.dataset.add].push(emptyRow()); persist(); return redraw(); }
+      if (btn.dataset.remove) {
+        const rows = draft.sets[btn.dataset.remove];
+        if (rows.length <= 1) return;
+        const row = rows[rows.length - 1];
+        if ((row.w || row.r || row.done) && !confirm("Remover a última série preenchida?")) return;
+        rows.pop(); persist(); return redraw();
+      }
+      if (btn.hasAttribute("data-check")) {
+        const holder = btn.closest("[data-ex]");
+        const ex = exById(holder.dataset.ex), i = Number(holder.dataset.i);
+        const row = draft.sets[ex.id][i], prev = previous(ex.id, i);
+        if (!row.done) {
+          ["w", "r", "dw", "dr"].forEach(k => { if (!row[k] && prev[k] != null) row[k] = fmtNum(prev[k]); });
+          if (!row.r || (!row.w && ex.load_type !== "corpo")) {
+            holder.querySelector(`[data-f="${row.r ? "w" : "r"}"]`).focus();
+            return;
+          }
+        }
+        row.done = !row.done; persist();
+        holder.outerHTML = setRowHtml(ex, i);
+      }
+    });
+
+    document.getElementById("rest-btn").onclick = () => startRest(90);
+    document.getElementById("w-date").onchange = (e) => {
+      if (!e.target.value) return;
+      draft.date = e.target.value; persist(); renderWorkout(workoutId);
+    };
+    document.getElementById("add-ex").onclick = () =>
+      openExerciseModal(workoutId, null, exercises.length, () => renderWorkout(workoutId));
+    document.getElementById("discard").onclick = () => {
+      if (loadDraft(workoutId) && !confirm("Descartar o que não foi salvo?")) return;
+      clearDraft(workoutId);
+      location.hash = "#/workouts";
+    };
+    document.getElementById("rename-w").onclick = async () => {
+      const name = (prompt("Nome do treino", workout.name) || "").trim();
+      if (!name) return;
+      try { await must(client().from("workouts").update({ name }).eq("id", workoutId)); renderWorkout(workoutId); }
+      catch (e) { alert("Não deu pra renomear: " + e.message); }
+    };
+    document.getElementById("delete-w").onclick = async () => {
+      if (!confirm(`Excluir "${workout.name}" da lista?`)) return;
+      try {
+        await must(client().from("workouts").update({ archived: true }).eq("id", workoutId));
+        clearDraft(workoutId); location.hash = "#/workouts";
+      } catch (e) { alert("Não deu pra excluir: " + e.message); }
+    };
+
+    const finish = document.getElementById("finish");
+    if (finish) finish.onclick = async () => {
+      const out = [];
+      for (const ex of exercises) {
+        for (let i = 0; i < draft.sets[ex.id].length; i++) {
+          const row = draft.sets[ex.id][i];
+          if (!row.done && !row.w && !row.r && !row.dw && !row.dr) continue;
+          const prev = previous(ex.id, i);
+          const values = [parseNum(row.w) ?? prev.w ?? null, parseNum(row.r) ?? prev.r ?? null, parseNum(row.dw), parseNum(row.dr)];
+          const [weight, reps, dropW, dropR] = values;
+          const invalid = values.some(Number.isNaN) || reps == null || !Number.isInteger(reps)
+            || (dropR != null && !Number.isInteger(dropR)) || (weight == null && ex.load_type !== "corpo");
+          if (invalid) { alert(`Confira a série ${i + 1} de "${ex.name}" (peso e repetições).`); return; }
+          out.push({ user_id: currentUser.id, session_id: draft.sessionId, exercise_id: ex.id, set_number: i + 1,
+            weight_kg: weight, reps, drop_weight_kg: dropW, drop_reps: dropR });
+        }
+      }
+      if (!out.length) { alert("Marque ✓ ou preencha pelo menos uma série."); return; }
+      if (!confirm(`Salvar o treino com ${out.length} série(s)? Séries em branco ficam de fora.`)) return;
+      finish.disabled = true; finish.textContent = "Salvando…";
+      try {
+        const duration = draft.editing ? draft.durationSec
+          : draft.startedAt ? Math.round((Date.now() - draft.startedAt) / 1000) : null;
+        // o id nasce no aparelho: se a rede cair no meio, tocar de novo não duplica o treino
+        await must(client().from("workout_sessions").upsert({ id: draft.sessionId, user_id: currentUser.id,
+          workout_id: workoutId, session_date: draft.date, duration_sec: duration }));
+        await must(client().from("workout_sets").delete().eq("session_id", draft.sessionId)
+          .in("exercise_id", exercises.map(e => e.id)));
+        await must(client().from("workout_sets").insert(out));
+        clearDraft(workoutId);
+        location.hash = "#/workouts";
+      } catch (e) {
+        alert("Não deu pra salvar (o registro continua guardado no aparelho): " + e.message);
+        finish.disabled = false; finish.textContent = "Tentar salvar de novo";
+      }
+    };
+  }
+
+  function openSheet(html) {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.innerHTML = `<div class="sheet">${html}</div>`;
+    document.body.appendChild(overlay);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
+    return overlay;
+  }
+
+  function openExerciseMenu(ex, exercises, onChange) {
+    const idx = exercises.indexOf(ex);
+    const btn = (act, label, cls = "btn-secondary", off = false) =>
+      `<button class="btn ${cls}" data-act="${act}" style="width:100%;margin-bottom:8px;${off ? "opacity:.4" : ""}" ${off ? "disabled" : ""}>${label}</button>`;
+    const overlay = openSheet(`<h2>${escapeHtml(ex.name)}</h2>
+      ${btn("evolution", "📈 Evolução", "btn-primary")}
+      ${btn("edit", "✏️ Editar exercício")}
+      ${btn("up", "▲ Mover pra cima", "btn-secondary", idx === 0)}
+      ${btn("down", "▼ Mover pra baixo", "btn-secondary", idx === exercises.length - 1)}
+      ${btn("remove", "Remover do treino", "btn-danger")}`);
+    overlay.querySelectorAll("[data-act]").forEach(b => {
+      b.onclick = async () => {
+        const act = b.dataset.act;
+        if (act === "remove" && !confirm(`Remover "${ex.name}" deste treino? O histórico fica guardado.`)) return;
+        overlay.remove();
+        if (act === "evolution") { location.hash = `#/exercise/${ex.id}`; return; }
+        if (act === "edit") return openExerciseModal(ex.workout_id, ex, idx, onChange);
+        try {
+          if (act === "remove") await updateExercise(ex.id, { archived: true });
+          else {
+            const arr = exercises.slice(), j = idx + (act === "up" ? -1 : 1);
+            [arr[idx], arr[j]] = [arr[j], arr[idx]];
+            await Promise.all(arr.map((e, i) => updateExercise(e.id, { sort_order: i })));
+          }
+          onChange();
+        } catch (e) { alert("Não deu pra salvar: " + e.message); }
+      };
+    });
+  }
+
+  function openExerciseModal(workoutId, ex, position, onSave) {
+    const overlay = openSheet(`<h2>${ex ? "Editar exercício" : "Novo exercício"}</h2>
+      <div class="field"><label>Nome</label><input id="x-name" value="${escapeHtml(ex?.name || "")}" /></div>
+      <div style="display:flex;gap:10px;">
+        <div class="field" style="width:90px"><label>Séries</label><input id="x-sets" type="number" inputmode="numeric" min="1" max="20" value="${ex?.sets || 3}" /></div>
+        <div class="field" style="flex:1"><label>Repetições</label><input id="x-reps" placeholder="Ex: 10-12" value="${escapeHtml(ex?.reps || "")}" /></div>
+      </div>
+      <div class="field"><label>Como anotar a carga</label><select id="x-load">
+        ${Object.entries(LOAD_TYPES).map(([k, v]) => `<option value="${k}" ${(ex?.load_type || "total") === k ? "selected" : ""}>${v.option}</option>`).join("")}
+      </select></div>
+      <div class="field"><label><input type="checkbox" id="x-drop" style="width:auto;margin-right:6px;" ${ex?.drop_set ? "checked" : ""}/>Última série é drop-set</label></div>
+      <div class="field"><label>Observação do treinador</label><textarea id="x-note" rows="3">${escapeHtml(ex?.coach_note || "")}</textarea></div>
+      <div class="field"><label>Link do vídeo (YouTube etc.)</label><input id="x-video" type="url" placeholder="https://…" value="${escapeHtml(ex?.video_url || "")}" /></div>
+      <div class="btn-row"><button class="btn btn-secondary" id="x-cancel">Cancelar</button><button class="btn btn-primary" id="x-save">Salvar</button></div>`);
+    const q = (id) => overlay.querySelector(id);
+    q("#x-cancel").onclick = () => overlay.remove();
+    q("#x-save").onclick = async () => {
+      const name = q("#x-name").value.trim();
+      const setsN = Number(q("#x-sets").value);
+      const video = q("#x-video").value.trim();
+      if (!name) return alert("Dê um nome ao exercício.");
+      if (!Number.isInteger(setsN) || setsN < 1 || setsN > 20) return alert("Séries: de 1 a 20.");
+      if (video && !safeUrl(video)) return alert("O link precisa começar com https://");
+      const fields = { name, sets: setsN, reps: q("#x-reps").value.trim(), load_type: q("#x-load").value,
+        drop_set: q("#x-drop").checked, coach_note: q("#x-note").value.trim(), video_url: video || null };
+      q("#x-save").disabled = true;
+      try {
+        if (ex) await updateExercise(ex.id, fields);
+        else await must(client().from("workout_exercises")
+          .insert({ ...fields, user_id: currentUser.id, workout_id: workoutId, sort_order: position }));
+        overlay.remove(); onSave();
+      } catch (e) { alert("Não deu pra salvar: " + e.message); q("#x-save").disabled = false; }
+    };
+  }
+
+  /* ============================= TREINOS: evolução ============================= */
+  let evolutionMetric = "load";
+
+  async function renderExercise(exerciseId) {
+    $app.innerHTML = `<div style="padding-top:16px;">Carregando…</div>`;
+    let ex, history;
+    try {
+      ex = await must(client().from("workout_exercises").select("*").eq("id", exerciseId).single());
+      history = sessionsOf(await fetchSets([exerciseId]), exerciseId);
+    } catch (e) { $app.innerHTML = errorBox(e); return; }
+    if (route().id !== exerciseId) return;
+
+    // volume conta os dois halteres; a parte reduzida do drop não entra
+    const mult = ex.load_type === "halter" ? 2 : 1;
+    const best = (s, fn) => { const v = s.sets.map(fn).filter(x => x != null); return v.length ? Math.max(...v) : null; };
+    const metrics = {
+      load:   { label: "Carga máxima", unit: " kg", of: s => best(s, x => num(x.weight_kg)) },
+      volume: { label: "Volume", unit: " kg", of: s => s.sets.some(x => x.weight_kg != null)
+                  ? s.sets.reduce((t, x) => t + (num(x.weight_kg) || 0) * x.reps * mult, 0) : null },
+      rm:     { label: "1RM estimado", unit: " kg", of: s => best(s, x => x.weight_kg != null ? num(x.weight_kg) * (1 + x.reps / 30) : null) },
+      reps:   { label: "Reps máximas", unit: " reps", of: s => best(s, x => x.reps) },
+    };
+    const keys = ex.load_type === "corpo" ? ["reps", "load"] : ["load", "volume", "rm"];
+    if (!keys.includes(evolutionMetric)) evolutionMetric = keys[0];
+
+    const record = (key) => history.reduce((top, s) => {
+      const v = metrics[key].of(s);
+      return v != null && (!top || v > top.v) ? { v, date: s.date } : top;
+    }, null);
+    const tiles = keys.slice(0, 2).map(k => {
+      const r = record(k);
+      return `<div class="stat-tile"><div class="value">${r ? fmtNum(Math.round(r.v * 10) / 10) : "–"}</div>
+        <div class="label">recorde · ${metrics[k].label.toLowerCase()}${r ? "<br>" + escapeHtml(fmtShort(strToDate(r.date))) : ""}</div></div>`;
+    }).join("");
+
+    function describe(s) {
+      const sameWeight = s.sets.every(x => num(x.weight_kg) === num(s.sets[0].weight_kg) && x.drop_reps == null);
+      const w = (v) => v == null ? "corpo" : `${fmtNum(v)} kg`;
+      if (sameWeight) return `${w(s.sets[0].weight_kg)} × ${s.sets.map(x => x.reps).join(", ")}`;
+      return s.sets.map(x => `${w(x.weight_kg)} × ${x.reps}${x.drop_reps != null ? ` (drop ${w(x.drop_weight_kg)} × ${x.drop_reps})` : ""}`).join(" · ");
+    }
+
+    $app.innerHTML = `
+      <button class="back-btn" onclick="location.hash='#/workout/${ex.workout_id}'">‹ Voltar ao treino</button>
+      <div class="detail-head"><div style="flex:1"><div class="name">${escapeHtml(ex.name)}</div>
+        <span class="badge ${ex.load_type === "halter" ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span></div></div>
+      ${history.length ? `
+        <div class="stat-row">${tiles}</div>
+        <div class="angle-tabs">${keys.map(k => `<button data-metric="${k}">${metrics[k].label}</button>`).join("")}</div>
+        <div class="card viz-card"><div id="ex-chart"></div></div>
+        <div class="section-title">Histórico</div>
+        <div class="card" style="padding:6px 8px;">${history.slice().reverse().map(s => `<div class="hist-row">
+          <div class="d">${escapeHtml(fmtShort(strToDate(s.date)))}/${s.date.slice(2, 4)}</div><div class="t">${escapeHtml(describe(s))}</div></div>`).join("")}</div>
+      ` : `<div class="empty-state"><div class="big">📈</div>Ainda sem registros.<br/>Salve um treino pra ver a evolução.</div>`}`;
+    if (!history.length) return;
+
+    function paint() {
+      $app.querySelectorAll("[data-metric]").forEach(b => b.classList.toggle("active", b.dataset.metric === evolutionMetric));
+      const m = metrics[evolutionMetric];
+      const points = history.map(s => ({ date: s.date, value: m.of(s) })).filter(p => p.value != null)
+        .map(p => ({ date: p.date, value: Math.round(p.value * 10) / 10 }));
+      const chart = document.getElementById("ex-chart");
+      drawMetricChart(chart, points, m.unit);
+      if (!points.length) chart.innerHTML = `<div class="help-text">Sem dados pra essa métrica.</div>`;
+    }
+    $app.querySelectorAll("[data-metric]").forEach(b => { b.onclick = () => { evolutionMetric = b.dataset.metric; paint(); }; });
+    paint();
   }
 })();
 </script>
