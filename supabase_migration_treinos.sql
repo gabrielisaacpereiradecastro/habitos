@@ -26,6 +26,10 @@ create table if not exists workout_exercises (
   created_at  timestamptz not null default now()
 );
 
+alter table workout_exercises drop constraint if exists workout_exercises_load_type_check;
+alter table workout_exercises add constraint workout_exercises_load_type_check
+  check (load_type in ('halter','lado','total','corpo'));
+
 create table if not exists workout_sessions (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid not null references auth.users(id) on delete cascade,

@@ -1749,9 +1749,12 @@
   /* ============================= TREINOS: dados ============================= */
   const LOAD_TYPES = {
     halter: { badge: "por halter", unit: "kg / halter", option: "Halteres (anotar o peso de cada um)" },
+    lado:   { badge: "por lado", unit: "kg / lado", option: "Máquina / cabo (anotar o peso de um lado)" },
     total:  { badge: "peso total", unit: "kg", option: "Máquina / barra (peso total)" },
     corpo:  { badge: "peso corporal", unit: "kg extra", option: "Peso corporal (carga extra opcional)" },
   };
+
+  const isPerSide = (ex) => ex.load_type === "halter" || ex.load_type === "lado";
 
   async function must(query) {
     const { data, error } = await query;
@@ -2031,7 +2034,7 @@
           <div class="info">
             <div class="name">${escapeHtml(ex.name)}</div>
             <div class="badges">
-              <span class="badge ${ex.load_type === "halter" ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span>
+              <span class="badge ${isPerSide(ex) ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span>
               <span class="badge">Séries: ${ex.sets}</span>
               ${ex.reps ? `<span class="badge">Reps: ${escapeHtml(ex.reps)}</span>` : ""}
             </div>
@@ -2269,8 +2272,8 @@
     } catch (e) { $app.innerHTML = errorBox(e); return; }
     if (route().id !== exerciseId) return;
 
-    // volume conta os dois halteres; a parte reduzida do drop não entra
-    const mult = ex.load_type === "halter" ? 2 : 1;
+    // volume conta os dois lados (halteres ou máquina); a parte reduzida do drop não entra
+    const mult = isPerSide(ex) ? 2 : 1;
     const best = (s, fn) => { const v = s.sets.map(fn).filter(x => x != null); return v.length ? Math.max(...v) : null; };
     const metrics = {
       load:   { label: "Carga máxima", unit: " kg", of: s => best(s, x => num(x.weight_kg)) },
@@ -2302,7 +2305,7 @@
     $app.innerHTML = `
       <button class="back-btn" onclick="location.hash='#/workout/${ex.workout_id}'">‹ Voltar ao treino</button>
       <div class="detail-head"><div style="flex:1"><div class="name">${escapeHtml(ex.name)}</div>
-        <span class="badge ${ex.load_type === "halter" ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span></div></div>
+        <span class="badge ${isPerSide(ex) ? "halter" : ""}">${LOAD_TYPES[ex.load_type].badge}</span></div></div>
       ${history.length ? `
         <div class="stat-row">${tiles}</div>
         <div class="angle-tabs">${keys.map(k => `<button data-metric="${k}">${metrics[k].label}</button>`).join("")}</div>
