@@ -345,6 +345,9 @@
   .ex-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ex-video b { position: relative; color: #fff; background: rgba(0,0,0,0.55); border-radius: 999px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 11px; }
   .ex-menu { background: none; border: none; color: var(--text-secondary); font-size: 20px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+  .tips { font-size: 13px; margin: 0 0 8px; }
+  .tips summary { color: var(--series-1); font-weight: 600; cursor: pointer; padding: 4px 0; }
+  .tips div { white-space: pre-line; color: var(--text-secondary); line-height: 1.7; }
   .coach-note { font-size: 13px; color: var(--text-secondary); margin: 10px 0 8px; }
   .ex-card textarea { margin: 6px 0 10px; font-size: 16px; min-height: 42px; }
   .set-row { display: grid; grid-template-columns: 34px 1fr 1fr 34px; gap: 8px; align-items: center; margin-bottom: 4px; }
@@ -2043,6 +2046,7 @@
           <div class="ex-letter">${String.fromCharCode(65 + (idx % 26))}</div>
         </div>
         ${ex.coach_note ? `<div class="coach-note">${escapeHtml(ex.coach_note)}</div>` : `<div style="height:10px"></div>`}
+        ${ex.tips ? `<details class="tips"><summary>💡 Pontos-chave</summary><div>${escapeHtml(ex.tips)}</div></details>` : ""}
         <textarea data-notes="${ex.id}" rows="1" placeholder="Minhas anotações (banco, posição…)">${escapeHtml(ex.my_notes || "")}</textarea>
         <div class="set-row col-labels"><span></span><span>${LOAD_TYPES[ex.load_type].unit}</span><span>reps</span><span></span></div>
         ${draft.sets[ex.id].map((_, i) => setRowHtml(ex, i)).join("")}
@@ -2237,6 +2241,7 @@
       </select></div>
       <div class="field"><label><input type="checkbox" id="x-drop" style="width:auto;margin-right:6px;" ${ex?.drop_set ? "checked" : ""}/>Última série é drop-set</label></div>
       <div class="field"><label>Observação do treinador</label><textarea id="x-note" rows="3">${escapeHtml(ex?.coach_note || "")}</textarea></div>
+      <div class="field"><label>Pontos-chave de execução (um por linha)</label><textarea id="x-tips" rows="4">${escapeHtml(ex?.tips || "")}</textarea></div>
       <div class="field"><label>Link do vídeo (YouTube etc.)</label><input id="x-video" type="url" placeholder="https://…" value="${escapeHtml(ex?.video_url || "")}" /></div>
       <div class="btn-row"><button class="btn btn-secondary" id="x-cancel">Cancelar</button><button class="btn btn-primary" id="x-save">Salvar</button></div>`);
     const q = (id) => overlay.querySelector(id);
@@ -2249,7 +2254,7 @@
       if (!Number.isInteger(setsN) || setsN < 1 || setsN > 20) return alert("Séries: de 1 a 20.");
       if (video && !safeUrl(video)) return alert("O link precisa começar com https://");
       const fields = { name, sets: setsN, reps: q("#x-reps").value.trim(), load_type: q("#x-load").value,
-        drop_set: q("#x-drop").checked, coach_note: q("#x-note").value.trim(), video_url: video || null };
+        drop_set: q("#x-drop").checked, coach_note: q("#x-note").value.trim(), tips: q("#x-tips").value.trim(), video_url: video || null };
       q("#x-save").disabled = true;
       try {
         if (ex) await updateExercise(ex.id, fields);

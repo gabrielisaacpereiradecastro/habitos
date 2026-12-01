@@ -26,6 +26,7 @@ create table if not exists workout_exercises (
   created_at  timestamptz not null default now()
 );
 
+alter table workout_exercises add column if not exists tips text not null default '';
 alter table workout_exercises drop constraint if exists workout_exercises_load_type_check;
 alter table workout_exercises add constraint workout_exercises_load_type_check
   check (load_type in ('halter','lado','total','corpo'));
